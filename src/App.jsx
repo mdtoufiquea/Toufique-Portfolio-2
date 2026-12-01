@@ -261,24 +261,97 @@ const Training = () => (
     </ol></Section>
 )
 
+
 function Projects() {
   return (
-    <Section name="Projects"><Heading n={4} title="Projects" sub="Featured work." />
+    <Section name="Projects">
+      <Heading
+        n={4}
+        title="Projects"
+        sub="Featured work."
+      />
+
       <div className="grid gap-6 lg:grid-cols-3">
         {projects.map((p, i) => (
-          <Reveal key={p.name} delay={i * 0.08} className="h-full"><motion.article whileHover={{ y: -6 }} className="flex h-full min-h-[22rem] flex-col rounded-xl border border-line bg-bg2/70 p-6 transition hover:border-cyan/60">
-            <p className="font-mono text-xs text-cyan">PROJECT 0{i + 1}</p>
-            <h3 className="mt-2 font-display text-2xl font-bold">{p.name}</h3>
-            <p className="mt-3 flex-1 text-mute">{p.summary}</p>
-            {p.tech.length > 0 && <ul className="mt-4 flex flex-wrap gap-2">{p.tech.map((t) => <li key={t} className="rounded border border-line px-2 py-1 font-mono text-xs text-mute">{t}</li>)}</ul>}
-            <div className="mt-6 flex gap-4 text-sm">
-              {p.repo && <a href={p.repo} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-ink hover:text-cyan"><FaGithub /> Code</a>}
-              {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-ink hover:text-cyan"><FaExternalLinkAlt /> Live site</a>}
-            </div>
-          </motion.article></Reveal>))}
-      </div></Section>
+          <Reveal
+            key={p.name}
+            delay={i * 0.08}
+            className="h-full"
+          >
+            <motion.article
+              whileHover={{ y: -6 }}
+              className="flex h-full min-h-[22rem] flex-col rounded-xl border border-line bg-bg2/70 p-6 transition hover:border-cyan/60"
+            >
+              <p className="font-mono text-xs text-cyan">
+                PROJECT 0{i + 1}
+              </p>
+
+              <h3 className="mt-2 font-display text-2xl font-bold">
+                {p.name}
+              </h3>
+
+              <p className="mt-3 flex-1 text-mute">
+                {p.summary}
+              </p>
+
+              {p.tech.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded border border-line px-2 py-1 font-mono text-xs text-mute"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div className="mt-6 flex gap-4 text-sm">
+                {p.repo && (
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-ink hover:text-cyan"
+                  >
+                    <FaGithub /> Code
+                  </a>
+                )}
+
+                {p.live && (
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 text-ink hover:text-cyan"
+                  >
+                    <FaExternalLinkAlt /> Live site
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* View More Projects Button */}
+      <div className="mt-12 flex justify-center">
+        <a
+          href="https://github.com/mdtoufiquea"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-3 rounded-lg border border-cyan px-7 py-3 font-medium text-cyan transition duration-300 hover:bg-cyan hover:text-bg hover:-translate-y-1"
+        >
+          <FaGithub className="text-lg" />
+          View More Projects
+          <FaExternalLinkAlt className="text-xs" />
+        </a>
+      </div>
+    </Section>
   )
 }
+
 
 
 const Education = () => (
